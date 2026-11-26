@@ -17,7 +17,7 @@ Replace any file below with your own image, keeping the same file name, and the 
 | `assets/img11.png` | Privacy Policy page: round picture beside the title | Shield sticker |
 | `assets/img12.png` | Copyright & IP page: round picture beside the title | Copyright sticker |
 | `assets/img13.png` | Disclaimer page: round picture beside the title | Warning sticker |
-| `assets/icons/*.png` | The small sticker in the corner of each content box | Mascot stickers |
+| `assets/icons/*.png` | The small sticker in each section heading | Mascot stickers |
 | `assets/nav/*.png` | Home: the "Explore the site" grid | Page banners (about, projects, cv, faq, services, contact, terms, privacy, copyright) |
 
-`assets/logo.png` and `assets/wordmark.png` are the brand logo and wordmark. Replace them only if the logo changes.
+Tips: keep pictures small (under about 100 KB each) so the site stays fast on phones. `assets/logo.png` and `assets/wordmark.png` are the brand logo and wordmark.
