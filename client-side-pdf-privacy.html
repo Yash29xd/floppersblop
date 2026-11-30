@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Client-Side PDF Privacy: Permanent Redaction, OCR &amp; Encryption Without Uploads | FloppersBlop</title>
+<meta name="description" content="How browser-local PDF processing works: irreversible raster/content redaction vs visual boxes, Tesseract.js WASM OCR, 128-bit encryption, and offline PWAs in Folix.">
+<meta name="theme-color" content="#c2410c">
+<link rel="canonical" href="https://yash29xd.github.io/floppersblop/client-side-pdf-privacy.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="FloppersBlop"><meta property="og:locale" content="en_US"><meta property="og:title" content="Client-Side PDF Privacy: Permanent Redaction, OCR & Encryption Without Uploads"><meta property="og:description" content="Why browser-local PDF tools built with PDF.js, pdf-lib, and Tesseract.js WebAssembly keep sensitive documents off third-party servers."><meta property="og:url" content="https://yash29xd.github.io/floppersblop/client-side-pdf-privacy.html"><meta property="og:image" content="https://yash29xd.github.io/floppersblop/assets/og/og-folix.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Client-Side PDF Privacy Guide featuring Folix">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Client-Side PDF Privacy: Permanent Redaction, OCR & Encryption Without Uploads"><meta name="twitter:description" content="Why browser-local PDF tools built with PDF.js, pdf-lib, and Tesseract.js WebAssembly keep sensitive documents off third-party servers."><meta name="twitter:image" content="https://yash29xd.github.io/floppersblop/assets/og/og-folix.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/real/folix-icon-512.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/real/folix-icon-512.png"><link rel="apple-touch-icon" href="assets/real/folix-icon-512.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Client-Side PDF Privacy: Permanent Redaction, OCR & Encryption Without Uploads","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"Yash Arya"},"about":"Client-side PDF Security and WebAssembly Processing"}</script>
+<script>(function(){try{var t=localStorage.getItem('fb.theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}})()</script>
+<link rel="stylesheet" href="styles.css"></head><body data-project="folix">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in"><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="46" height="46" decoding="async"><b>FloppersBlop</b></a>
+<div class="nav-wrap"><nav class="main-nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="guides.html" class="on" aria-current="page">Guides</a><a href="cv.html">CV</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<button type="button" class="thm-btn" id="theme-btn" aria-label="Switch theme"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+<button type="button" class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></div></header>
+
+<main id="main">
+<div class="mast"><div class="wrap">
+  <div class="proj-crumb"><a class="proj-back" href="guides.html">&larr; All Guides</a><span class="proj-status-pill">Updated 30 Nov 2026 &middot; Local PDF Engineering</span></div>
+  <div class="mast-copy"><p class="eyebrow">Guide / Browser Security &amp; PDFs</p><h1>Client-Side PDF Privacy Explained</h1><p class="lede">Most online PDF editors upload your IDs, contracts, or transcripts to remote servers. Here is how modern browsers handle rendering, OCR, redaction, and encryption offline.</p></div>
+</div></div>
+
+<section class="page-sec"><div class="wrap">
+<div class="proj-cols">
+  <article class="blk prose-wrap">
+    <h2>Why Local Execution Matters</h2>
+    <p>Whenever you drop a PDF into a typical cloud converter, the file leaves your computer to run on an unknown server queue. By contrast, a client-side web app loads the engine once into your browser memory&mdash;using JavaScript and WebAssembly&mdash;and never sends document bytes over the network.</p>
+
+    <h2>Permanent Redaction vs Drawing Black Rectangles</h2>
+    <p>One of the most common security mistakes is "redacting" a PDF by drawing a black shape over sensitive text. Underneath that box, the underlying text layer remains copy-pasteable and searchable. True redaction must flatten or strip the underlying glyphs and remove document metadata (author, creator tags, embedded revisions) before saving.</p>
+
+    <h2>On-Device OCR via WebAssembly</h2>
+    <p>Tools like <code>Tesseract.js</code> compile optical character recognition directly to WebAssembly workers inside the browser tab. Combined with local <code>PDF.js</code> canvas rendering and <code>pdf-lib</code> serialization, even scanned pages can gain a searchable text layer offline.</p>
+
+    <h2>Trade-Offs to Keep in Mind</h2>
+    <ul>
+      <li><strong>Host CPU / Memory bounds:</strong> Very large scans (100+ high-DPI pages) are constrained by your device’s RAM and single-tab memory limits.</li>
+      <li><strong>Optional network features:</strong> When an optional feature calls an external API (for instance, opt-in MyMemory translation fallback if native <code>window.Translator</code> is unavailable), it should remain strictly explicit and opt-in.</li>
+    </ul>
+  </article>
+
+  <aside class="connect-card">
+    <div class="connect-head"><img class="is-app" src="assets/real/folix-icon-512.png" alt="Folix app icon" width="512" height="512"><div><h2>Explore Folix</h2><p>MIT Licensed &middot; PWA</p></div></div>
+    <p class="connect-copy">Folix implements virtual rendering, Word Studio creation, vector flattening, 128-bit password encryption, metadata stripping, and Tesseract.js OCR locally in vanilla JS.</p>
+    <div class="studio-foot"><a class="studio-link" href="folix.html">Read Folix specs &rarr;</a><a class="studio-link studio-link--ghost" href="https://yash29xd.github.io/folix-modern/" target="_blank" rel="noopener">Launch app &nearr;</a></div>
+  </aside>
+</div>
+</div></section>
+</main>
+
+<footer><div class="fg"><div><img class="wm" src="assets/wordmark.png" alt="FloppersBlop" width="900" height="300" loading="lazy" decoding="async"><p class="ft">Ideas that flop, get fixed, and sometimes ship.</p><p class="tag">@yash29xd</p><p class="soc"><a href="https://www.linkedin.com/in/yash29xd/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/floppersblop/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/Yash29xd" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@GrowingChannel" target="_blank" rel="noopener">YouTube</a><a href="https://modrinth.com/user/OptiBoostCraft" target="_blank" rel="noopener">Modrinth</a><a href="https://discord.gg/QXB922G5W5" target="_blank" rel="noopener">Discord</a><a href="mailto:29aryash@gmail.com">Email</a></p></div>
+<div class="lk"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="guides.html" class="on" aria-current="page">Guides</a><a href="cv.html">CV</a><a href="services.html">Services</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+<div class="lk"><h4>Projects &amp; Guides</h4><a href="folix.html">Folix PDF Studio</a><a href="optiboostcraft.html">OptiBoostCraft</a><a href="rtx-textures.html">RTX Textures</a><a href="growing-channel.html">Growing Channel</a><a href="minecraft-fps-guide.html">Minecraft FPS Guide</a><a href="client-side-pdf-privacy.html" class="on" aria-current="page">Client-Side PDF Privacy</a><a href="updates.html">Release Notes</a></div>
+<div class="lk"><h4>Small print</h4><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="copyright.html">Copyright &amp; IP</a><a href="disclaimer.html">Disclaimer</a></div></div>
+<p class="fine">&copy; 2026 FloppersBlop. An independent project run by Yash Arya; not a registered company. Minecraft is a trademark of Mojang Studios and Microsoft. FloppersBlop&rsquo;s Minecraft projects are unofficial and are not approved by or associated with Mojang or Microsoft.</p></footer>
+<script src="config.js"></script><script src="app.js"></script></body></html>

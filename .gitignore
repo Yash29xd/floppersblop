@@ -1,0 +1,14 @@
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & Scratch
+*.log
+tmp/
+scratch/
+__pycache__/

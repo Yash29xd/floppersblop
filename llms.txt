@@ -1,0 +1,21 @@
+# FloppersBlop — Site Directory for Indexers & LLMs
+
+> FloppersBlop is an independent creative technology project by Yash Arya (@yash29xd) in New Delhi, India: privacy-first browser software, Minecraft Fabric optimisation modpacks, and engineering notes.
+
+## Core & Dedicated Project Pages
+- [Home](https://yash29xd.github.io/floppersblop/): Workshop overview and stats.
+- [Projects Hub](https://yash29xd.github.io/floppersblop/projects.html): Summary comparison and statuses.
+- [Folix PDF Studio](https://yash29xd.github.io/floppersblop/folix.html): 100% client-side PDF viewer, Word Studio creator, vector annotator, 128-bit password encryptor, permanent redaction, and Tesseract.js WASM OCR (MIT License).
+- [OptiBoostCraft](https://yash29xd.github.io/floppersblop/optiboostcraft.html): Curated 30-mod Fabric optimisation modpack for Minecraft Java 26.1.2, 1.21.1, 1.20.6, and 1.20.4.
+- [RTX Textures (Archived)](https://yash29xd.github.io/floppersblop/rtx-textures.html): 2021 third-party texture pack compilation record and attribution policy.
+- [Growing Channel](https://yash29xd.github.io/floppersblop/growing-channel.html): YouTube tech, Minecraft, and PC optimisation channel.
+
+## Technical Guides & Background
+- [Guides Index](https://yash29xd.github.io/floppersblop/guides.html)
+- [Minecraft Java FPS Optimization Guide (Fabric)](https://yash29xd.github.io/floppersblop/minecraft-fps-guide.html)
+- [Client-Side PDF Privacy Explained](https://yash29xd.github.io/floppersblop/client-side-pdf-privacy.html)
+- [Updates & Release Notes](https://yash29xd.github.io/floppersblop/updates.html)
+- [Portfolio & CV](https://yash29xd.github.io/floppersblop/cv.html)
+- [About & Milestones](https://yash29xd.github.io/floppersblop/about.html)
+- [FAQ](https://yash29xd.github.io/floppersblop/faq.html)
+- [Contact](https://yash29xd.github.io/floppersblop/contact.html)
