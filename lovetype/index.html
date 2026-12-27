@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>LoveType • FloppersBlop</title>
+<meta name="description" content="Turn a photo or video into a glowing portrait made of tiny love notes. Create and download a vertical video right in your browser.">
+<link rel="icon" href="heart.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="portrait.js"></script>
+<script defer src="mp4-muxer.js"></script>
+<script defer src="encode.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></symbol>
+<symbol id="song" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="4"/></symbol>
+</svg>
+<header><a href="../" class="brand"><img src="heart.svg" alt="" width="34" height="34">FloppersBlop</a>
+<button id="how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14m0 3v.1"/></svg>How it works</button></header>
+<main>
+<section class="studio">
+<div class="eyebrow"><span></span> TYPOGRAPHIC REELS</div>
+<h1>Love<i>Type</i><svg viewBox="0 0 76 74" aria-hidden="true"><path d="M11 45Q-2 14 12 12Q26 10 31 34Q48 -4 63 9Q77 24 21 62Q19 63 16 59"/></svg></h1>
+<p class="intro">Turn a photo or video into a glowing portrait made of thousands of tiny <em>“I love you”</em> notes.</p>
+<div id="setup">
+<div id="drop">
+<input type="file" id="media" accept="image/*,video/*" hidden>
+<button class="primary" id="add"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Add video or image</button>
+<p>or drag and drop a file here</p>
+<small>JPG, PNG, WebP, MP4, MOV &amp; WebM</small>
+</div>
+<div class="music"><svg><use href="#song"/></svg><span id="track">Adaptive chimes</span>
+<input id="audio" hidden type="file" accept="audio/*">
+<button id="choose">Choose music</button><button id="clear" hidden aria-label="Remove music">✕</button></div>
+</div>
+<div id="busy" hidden>
+<div class="row"><strong id="stage">Reading file</strong><output id="percent">0%</output></div>
+<progress id="progress" max="100" value="0" aria-label="Rendering progress"></progress>
+<div class="row"><span id="eta">Estimating time…</span><button id="cancel">Cancel</button></div>
+<p>Keep this tab visible until your reel is ready.</p>
+</div>
+<div id="done" hidden>
+<h2>Your reel is ready.</h2><p id="details"></p>
+<a id="download" class="primary" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download reel</a>
+<button id="again">Start over</button>
+</div>
+<p role="alert" id="error" hidden></p>
+<p class="local"><svg><use href="#lock"/></svg>Processed on your device. Nothing gets uploaded.</p>
+</section>
+<aside aria-label="Reel preview">
+<svg class="stars" viewBox="0 0 100 110" aria-hidden="true"><path d="M52 6 Q54 45 89 47 Q54 50 52 90 Q49 50 15 47 Q49 44 52 6Z"/><path d="M15 66Q16 84 30 85Q16 86 15 105Q14 86 0 85Q14 84 15 66Z"/></svg>
+<div class="screen">
+<canvas id="canvas" width="1080" height="1920" aria-label="Example portrait of a heart made of glowing text"></canvas>
+<video id="result" controls playsinline hidden></video>
+<div id="demo">
+<button id="playDemo" aria-label="Play example with sound"><svg><use href="#play"/></svg></button>
+<div class="rail"><div id="played"></div></div><span id="time">0:10</span>
+</div>
+</div>
+<svg class="loop" viewBox="0 0 132 108" aria-hidden="true"><path d="M2 91C34 120 117 32 78 35C39 40 77 103 124 8M108 17L125 5L128 24"/></svg>
+</aside>
+</main>
+<footer><span>© 2026 FloppersBlop</span><nav><button id="use">Terms of use</button><a href="../terms.html">Terms &amp; conditions</a><button id="privacy">Privacy policy</button></nav></footer>
+<dialog id="dialog" aria-labelledby="heading"><form method="dialog"><button aria-label="Close">✕</button></form>
+<h2 id="heading"></h2>
+<div id="howText" hidden>
+<p><b>1. Pick a soundtrack.</b> Use the built-in chimes or choose a song from your device before adding your file. Your selection replaces the clip’s original audio.</p>
+<p><b>2. Add one photo or video.</b> Try a well-lit close-up with eyes near the center. A photo makes a 10-second reel. Video keeps its full duration after a 3.5-second intro.</p>
+<p><b>3. Keep this tab visible.</b> Watch the progress bar, then preview and download. The export is vertical, 1080 × 1920, in MP4 or WebM depending on your browser. Short clips work best.</p>
+</div>
+<div id="useText" hidden><p>Choose media you own or have permission to edit and share. Obtain consent from the people shown and check your rights to any music before posting.</p>
+<p>You keep your rights to your material. Check the exported video before sharing it. Browser support and recording performance vary by device.</p><a href="../terms.html">FloppersBlop terms and conditions ↗</a></div>
+<div id="privacyText" hidden><p>LoveType reads the files you select in your browser. It sends no media, filenames or finished reels to a server. It uses no analytics, accounts, cookies or persistent file storage.</p><p>Start over or close this tab to release the preview. Downloaded copies stay on your device. GitHub Pages serves the app and receives normal web requests, including your IP address.</p><a href="../privacy.html">FloppersBlop privacy policy ↗</a></div>
+</dialog>
+</body>
+</html>
